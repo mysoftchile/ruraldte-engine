@@ -171,8 +171,7 @@ const estado = parseBoletaStatus(respuesta);
 
 Para un envío, usa `getEnvioStatus` y `parseEnvioBoletaStatus`: recupera
 estadísticas y detalle de reparos/rechazos. Los parsers conservan campos nuevos
-en `payload` y códigos nuevos literalmente; solo `trackid` convierte texto
-decimal entero a número seguro, sin observaciones si es válido. No buscan
+en `payload` y códigos nuevos literalmente; no convierten tipos ni buscan
 alias. En arreglos mixtos, `data` contiene los elementos reconocibles; las
 posiciones originales permanecen en `payload` y se indican en las observaciones.
 
@@ -261,11 +260,11 @@ La conformidad adicional se ejecuta con deno task test:intercambio:conformance.
 ## Tests
 
 ```bash
-deno task check && deno task test          # 217 tests del motor
-cd pdf-service && npm install && npm test  #  85: PDF + timbre
+deno task check && deno task test          # 271 tests del motor
+cd pdf-service && npm install && npm test  #  99: PDF + timbre
 ```
 
-302 tests (217 + 85), todos offline. No son de humo: verifican firmas RSA de verdad,
+370 tests (271 + 99), todos offline. No son de humo: verifican firmas RSA de verdad,
 comparan el `<DD>` byte a byte contra el de un proveedor certificado, validan
 contra los XSD v2.5 oficiales del SII y decodifican el PDF417 del PDF de vuelta
 al TED que le dio origen.
@@ -301,7 +300,7 @@ invoices) and has been issuing in production since June 2026. It also covers the
 three statutory books, invoice assignment for factoring (AEC), Law 19.983
 acknowledgements, and PDF rendering with the PDF417 stamp.
 
-Two dependencies, no build step, 299 offline tests (214 + 85). Credentials travel per
+Two dependencies, no build step, 370 offline tests (271 + 99). Credentials travel per
 request: the engine is stateless and knows nothing about databases. Everything a
 Chilean taxpayer needs to issue on their own is here; persistence, multi-tenancy,
 atomic folio assignment and certificate custody live in the hosted service and
